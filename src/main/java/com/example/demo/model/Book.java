@@ -1,34 +1,41 @@
 package com.example.demo.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "books")
 public class Book {
-  private int id;
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Integer id;
+
   private String title;
   private String author;
-  private int pages; // 演習問題1-1: 書籍のページ数を保持するフィールド
 
-  // Constructors
   public Book() {
   }
 
-  public Book(int id, String title, String author, int pages) {
+  public Book(Integer id, String title, String author) {
     this.id = id;
     this.title = title;
     this.author = author;
-    // 演習問題1-1:pagesフィールドを追加したコンストラクタ
-    this.pages = pages;
   }
 
-  // Getters and Setters
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 
-  public int getPages() {
-    return pages;
+  public String getTitle() {
+    return title;
   }
 
   public void setTitle(String title) {
@@ -41,14 +48,5 @@ public class Book {
 
   public void setAuthor(String author) {
     this.author = author;
-  }
-
-  // 演習問題1-1:pagesフィールドのgetterとsetterを追加
-  public void setPages(int pages) {
-    this.pages = pages;
-  }
-
-  public String getTitle() {
-    return title;
   }
 }

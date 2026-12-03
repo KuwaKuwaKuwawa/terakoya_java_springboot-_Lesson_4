@@ -1,62 +1,53 @@
 package com.example.demo.controller;
 
-import com.example.demo.model.Book;
-import com.example.demo.model.BookRequest;
 import com.example.demo.service.BookService;
-
-import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import java.util.List;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-//演習問題1-3：著者名で書籍を検索するために@RequestParamをインポート
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import com.example.demo.model.Book;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-@RestController
-@RequestMapping("/api")
+@Controller
+@RequestMapping("/books")
 public class BookController {
+
   private final BookService bookService;
 
   public BookController(BookService bookService) {
     this.bookService = bookService;
   }
 
-  @GetMapping("books")
-  public List<Book> getBooks() {
-    return bookService.getBooks();
+  // (1) 書籍リストの表示
+  @GetMapping
+  public String list(Model model) {
+    model.addAttribute("books", bookService.findAll());
+    return "books";
   }
 
-  // 書籍の追加
-  @PostMapping("/books")
-  public Book addBook(@RequestBody BookRequest request) {
-    return bookService.addBook(request);
+  // (2) 書籍の登録
+  @PostMapping("/add")
+  public String add(@ModelAttribute Book book) {
+    bookService.add(book);
+    return "redirect:/books";
   }
 
-  // 書籍の編集
-  @PutMapping("/books/{id}")
-  public Book updateBook(@PathVariable int id, @RequestBody BookRequest request) {
-    return bookService.updateBook(id, request);
+  // (3) 書籍の編集
+  @PostMapping("/edit")
+  public String edit(@ModelAttribute Book book) {
+    bookService.update(book);
+    return "redirect:/books";
   }
 
-  // 書籍の削除
-  @DeleteMapping("/books/{id}")
-  public void deleteBook(@PathVariable int id) {
-    bookService.deleteBook(id);
-  }
-
-  // 演習問題1-2：書籍の詳細情報を取得
-  @GetMapping("/books/{id}")
-  public Book getBook(@PathVariable int id) {
-    return bookService.getBook(id);
-  }
-
-  // 演習問題1-3：著者名で書籍を検索
-  @GetMapping("/books/search")
-  public List<Book> searchBook(@RequestParam String author) {
-    return bookService.searchBook(author);
+  // (4) 書籍の削除
+  @PostMapping("/delete")
+  public String delete(@RequestParam Integer id, RedirectAttributes redirectAttributes) {
+    Boolean deleted = bookService.delete(id);
+    redirectAttributes.addFlashAttribute("message",
+        deleted ? "削除しました。" : "指定されたIDの書籍は存在しません。");
+    return "redirect:/books";
   }
 }

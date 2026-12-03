@@ -1,5 +1,18 @@
 spring:
   application:
     name: springboot-app
+  thymeleaf:
+    cache: false
+  datasource:
+    url: jdbc:h2:file:./data/bookdb
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  h2:
+    console:
+      enabled: true
 server:
   port: 8080
