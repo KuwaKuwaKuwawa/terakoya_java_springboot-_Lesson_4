@@ -22,6 +22,8 @@
             <input type="text" name="title" class="form-control" placeholder="タイトルを入力してください。">
             <label class="form-label mt-2">著者</label>
             <input type="text" name="author" class="form-control" placeholder="著者を入力してください。">
+            <label class="form-label mt-2">ページ数</label>
+            <input type="number" name="pages" class="form-control" placeholder="ページ数を入力してください。">
           </div>
           <button type="submit" class="btn btn-primary">追加</button>
         </form>
@@ -40,6 +42,8 @@
             <input type="text" name="title" class="form-control" placeholder="タイトルを入力してください。">
             <label class="form-label mt-2">著者</label>
             <input type="text" name="author" class="form-control" placeholder="著者を入力してください。">
+            <label class="form-label mt-2">ページ数</label>
+            <input type="number" name="pages" class="form-control" placeholder="ページ数を入力してください。">
           </div>
           <button type="submit" class="btn btn-primary">更新</button>
         </form>
@@ -64,9 +68,13 @@
     <div class="card">
       <div class="card-header">書籍一覧</div>
       <div class="card-body">
+        <form th:action="@{/books}" method="get" class="d-flex gap-2 mb-3">
+          <input type="text" name="author" class="form-control" placeholder="著者名で検索" th:value="${author}">
+          <button type="submit" class="btn btn-secondary">検索</button>
+        </form>
         <ul class="list-group">
-          <li class="list-group-item" th:each="book : ${books}" th:text="${book.id} + ' - ' + ${book.title} + ' - ' + ${book.author}">
-            ID - タイトル - 著者
+          <li class="list-group-item" th:each="book : ${books}" th:text="${book.id + ' - ' + book.title + ' - ' + book.author + ' - ' + book.pages + 'ページ'}">
+            ID - タイトル - 著者 - ページ数
           </li>
         </ul>
       </div>

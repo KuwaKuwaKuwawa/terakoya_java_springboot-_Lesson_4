@@ -16,14 +16,16 @@ public class Book {
 
   private String title;
   private String author;
+  private Integer pages;
 
   public Book() {
   }
 
-  public Book(Integer id, String title, String author) {
+  public Book(Integer id, String title, String author, Integer pages) {
     this.id = id;
     this.title = title;
     this.author = author;
+    this.pages = pages;
   }
 
   public Integer getId() {
@@ -48,5 +50,13 @@ public class Book {
 
   public void setAuthor(String author) {
     this.author = author;
+  }
+
+  public Integer getPages() {
+    return pages;
+  }
+
+  public void setPages(Integer pages) {
+    this.pages = pages;
   }
 }

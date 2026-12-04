@@ -21,12 +21,19 @@ public class BookController {
     this.bookService = bookService;
   }
 
-  // (1) 書籍リストの表示
+  // 演習問題1-1：書籍リストの表示
   @GetMapping
-  public String list(Model model) {
-    model.addAttribute("books", bookService.findAll());
+  public String list(@RequestParam(required = false) String author, Model model) {
+    model.addAttribute("books", bookService.search(author));
+    model.addAttribute("author", author); // 検索欄に入力値を残すため
     return "books";
   }
+  // (1) 書籍リストの表示
+  // @GetMapping
+  // public String list(Model model) {
+  // model.addAttribute("books", bookService.findAll());
+  // return "books";
+  // }
 
   // (2) 書籍の登録
   @PostMapping("/add")
